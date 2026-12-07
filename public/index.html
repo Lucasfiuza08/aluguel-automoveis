@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Aluguel de Automóveis - Login</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <h1>Aluguel de Automóveis</h1>
+  </header>
+  <main class="caixa-login">
+    <h2>Entrar</h2>
+    <form id="form-login">
+      <label>E-mail <input type="email" id="email" required></label>
+      <label>Senha <input type="password" id="senha" required></label>
+      <button type="submit">Entrar</button>
+    </form>
+    <p id="mensagem"></p>
+    <p>Não tem conta? <a href="cadastro.html">Cadastre-se</a></p>
+  </main>
+  <script src="js/comum.js"></script>
+  <script>
+    document.getElementById("form-login").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      try {
+        const usuario = await api("/auth/login", "POST", {
+          email: document.getElementById("email").value,
+          senha: document.getElementById("senha").value
+        });
+        if (usuario.perfil === "CLIENTE") {
+          window.location.href = "pedidos.html";
+        } else {
+          window.location.href = "analise.html";
+        }
+      } catch (erro) {
+        mostrarMensagem(erro.message, "erro");
+      }
+    });
+  </script>
+</body>
+</html>

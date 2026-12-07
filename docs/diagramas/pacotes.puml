@@ -1,0 +1,24 @@
+@startuml pacotes
+package "public (View)" {
+  package "html" 
+  package "css"
+  package "js"
+}
+
+package "src" {
+  package "routes"
+  package "middlewares"
+  package "controllers (Controller)"
+  package "models (Model)"
+  package "config"
+}
+
+database "MongoDB"
+
+"js" ..> "routes" : fetch /api
+"routes" ..> "middlewares"
+"routes" ..> "controllers (Controller)"
+"controllers (Controller)" ..> "models (Model)"
+"models (Model)" ..> "config"
+"config" ..> "MongoDB"
+@enduml

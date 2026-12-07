@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Meus pedidos</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <h1>Aluguel de Automóveis</h1>
+    <nav></nav>
+  </header>
+  <main>
+    <h2>Meus pedidos</h2>
+    <p id="mensagem"></p>
+    <h3 id="titulo-form">Novo pedido</h3>
+    <form id="form-pedido">
+      <input type="hidden" id="id-pedido">
+      <label>Automóvel <select id="automovel" required></select></label>
+      <label>Data de início <input type="date" id="dataInicio" required></label>
+      <label>Data de fim <input type="date" id="dataFim" required></label>
+      <button type="submit">Salvar pedido</button>
+      <button type="button" id="cancelar-edicao" class="escondido">Cancelar edição</button>
+    </form>
+
+    <h3>Pedidos feitos</h3>
+    <table>
+      <thead>
+        <tr><th>Criado em</th><th>Automóvel</th><th>Período</th><th>Status</th><th>Avaliação</th><th>Ações</th></tr>
+      </thead>
+      <tbody id="tabela"></tbody>
+    </table>
+  </main>
+  <script src="js/comum.js"></script>
+  <script src="js/pedidos.js"></script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "name": "aluguel-automoveis",
+  "version": "1.0.0",
+  "description": "Sistema web de aluguel de automoveis - Trabalho Pratico 2",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node --env-file=.env src/server.js",
+    "dev": "node --env-file=.env --watch src/server.js",
+    "seed": "node --env-file=.env src/seed.js"
+  },
+  "dependencies": {
+    "cookie-parser": "^1.4.7",
+    "express": "^4.22.3",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^8.24.12"
+  }
+}

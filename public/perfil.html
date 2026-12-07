@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Meu cadastro</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <h1>Aluguel de Automóveis</h1>
+    <nav></nav>
+  </header>
+  <main>
+    <h2>Meu cadastro</h2>
+    <p id="mensagem"></p>
+    <form id="form-perfil">
+      <label>Nome <input id="nome" required></label>
+      <label>E-mail <input type="email" id="email" required></label>
+      <label>Nova senha (deixe em branco para manter) <input type="password" id="senha"></label>
+      <label>Endereço <input id="endereco" required></label>
+
+      <div id="campos-cliente" class="escondido">
+        <label>CPF <input id="cpf"></label>
+        <label>RG <input id="rg"></label>
+        <label>Profissão <input id="profissao"></label>
+        <fieldset>
+          <legend>Vínculos empregatícios (até 3)</legend>
+          <div id="vinculos"></div>
+        </fieldset>
+      </div>
+
+      <div id="campos-agente" class="escondido">
+        <label>CNPJ <input id="cnpj"></label>
+        <label>Tipo
+          <select id="tipo">
+            <option value="EMPRESA">Empresa</option>
+            <option value="BANCO">Banco</option>
+          </select>
+        </label>
+      </div>
+
+      <button type="submit">Salvar alterações</button>
+      <button type="button" id="excluir">Excluir minha conta</button>
+    </form>
+  </main>
+  <script src="js/comum.js"></script>
+  <script src="js/vinculos.js"></script>
+  <script src="js/perfil.js"></script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Cadastro</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <h1>Aluguel de Automóveis</h1>
+  </header>
+  <main>
+    <h2>Criar conta</h2>
+    <form id="form-cadastro">
+      <label>Perfil
+        <select id="perfil">
+          <option value="CLIENTE">Cliente</option>
+          <option value="AGENTE">Agente (empresa ou banco)</option>
+        </select>
+      </label>
+      <label>Nome <input id="nome" required></label>
+      <label>E-mail <input type="email" id="email" required></label>
+      <label>Senha <input type="password" id="senha" required></label>
+      <label>Endereço <input id="endereco" required></label>
+
+      <div id="campos-cliente">
+        <label>CPF <input id="cpf"></label>
+        <label>RG <input id="rg"></label>
+        <label>Profissão <input id="profissao"></label>
+        <fieldset>
+          <legend>Vínculos empregatícios (até 3)</legend>
+          <div id="vinculos"></div>
+        </fieldset>
+      </div>
+
+      <div id="campos-agente" class="escondido">
+        <label>CNPJ <input id="cnpj"></label>
+        <label>Tipo
+          <select id="tipo">
+            <option value="EMPRESA">Empresa</option>
+            <option value="BANCO">Banco</option>
+          </select>
+        </label>
+      </div>
+
+      <button type="submit">Cadastrar</button>
+    </form>
+    <p id="mensagem"></p>
+    <p><a href="index.html">Voltar para o login</a></p>
+  </main>
+  <script src="js/comum.js"></script>
+  <script src="js/vinculos.js"></script>
+  <script src="js/cadastro.js"></script>
+</body>
+</html>

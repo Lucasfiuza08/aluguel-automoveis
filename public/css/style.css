@@ -1,0 +1,93 @@
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  background-color: #f2f2f2;
+  color: #222;
+}
+
+header {
+  background-color: #1f4e79;
+  color: white;
+  padding: 10px 20px;
+}
+
+header h1 {
+  font-size: 20px;
+  margin: 0 0 8px 0;
+}
+
+nav a {
+  color: white;
+  margin-right: 15px;
+  text-decoration: none;
+}
+
+nav a:hover {
+  text-decoration: underline;
+}
+
+main {
+  max-width: 1000px;
+  margin: 20px auto;
+  background-color: white;
+  padding: 20px;
+  border: 1px solid #ccc;
+}
+
+.caixa-login {
+  max-width: 400px;
+}
+
+label {
+  display: block;
+  margin-top: 10px;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 6px;
+  margin-top: 3px;
+  box-sizing: border-box;
+}
+
+button {
+  margin-top: 10px;
+  padding: 6px 12px;
+  cursor: pointer;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
+}
+
+th, td {
+  border: 1px solid #ccc;
+  padding: 6px;
+  text-align: left;
+}
+
+th {
+  background-color: #e6e6e6;
+}
+
+td button {
+  margin: 2px;
+}
+
+.erro {
+  color: #b00020;
+}
+
+.sucesso {
+  color: #1b7a1b;
+}
+
+.escondido {
+  display: none;
+}
+
+fieldset {
+  margin-top: 10px;
+}

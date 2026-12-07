@@ -1,0 +1,106 @@
+@startuml classes
+skinparam classAttributeIconSize 0
+hide methods
+
+enum Perfil {
+  CLIENTE
+  AGENTE
+}
+
+enum TipoAgente {
+  EMPRESA
+  BANCO
+}
+
+enum StatusPedido {
+  EM_ANALISE
+  APROVADO
+  REPROVADO
+  CANCELADO
+  CONTRATO_EM_EXECUCAO
+}
+
+enum TipoProprietario {
+  CLIENTE
+  EMPRESA
+  BANCO
+}
+
+enum SituacaoContrato {
+  ATIVO
+  QUITADO
+  INADIMPLENTE
+  CANCELADO
+}
+
+class Cliente {
+  nome: String
+  email: String
+  senha: String
+  cpf: String
+  rg: String
+  endereco: String
+  profissao: String
+}
+
+class Vinculo {
+  entidadeEmpregadora: String
+  rendimento: Number
+}
+
+class Agente {
+  nome: String
+  email: String
+  senha: String
+  cnpj: String
+  endereco: String
+  tipo: TipoAgente
+}
+
+class Automovel {
+  marca: String
+  modelo: String
+  ano: Number
+  placa: String
+  matricula: String
+  proprietarioTipo: TipoProprietario
+  proprietarioId: ObjectId
+  proprietarioNome: String
+}
+
+class Pedido {
+  dataInicio: Date
+  dataFim: Date
+  dataCriacao: Date
+  status: StatusPedido
+}
+
+class Avaliacao {
+  data: Date
+  parecer: String
+  observacao: String
+}
+
+class Historico {
+  status: StatusPedido
+  data: Date
+}
+
+class Contrato {
+  valorFinanciado: Number
+  prazoMeses: Number
+  situacao: SituacaoContrato
+}
+
+Cliente *-- "0..3" Vinculo
+Cliente "1" -- "0..*" Pedido : solicita >
+Pedido "0..*" -- "1" Automovel : aluga >
+Pedido "0..*" -- "0..1" Agente : analisado por >
+Pedido *-- "0..1" Avaliacao
+Pedido *-- "1..*" Historico
+Avaliacao "0..*" -- "1" Agente : feita por >
+Pedido "1" -- "0..1" Contrato
+Contrato "0..*" -- "1" Agente : concedido por (BANCO) >
+Automovel "0..*" -- "1" Cliente : proprietário (CLIENTE) >
+Automovel "0..*" -- "1" Agente : proprietário (EMPRESA/BANCO) >
+@enduml

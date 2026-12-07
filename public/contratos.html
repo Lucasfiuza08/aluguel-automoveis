@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Contratos de crédito</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <h1>Aluguel de Automóveis</h1>
+    <nav></nav>
+  </header>
+  <main>
+    <h2>Contratos de crédito</h2>
+    <p id="mensagem"></p>
+    <div id="area-banco" class="escondido">
+      <h3 id="titulo-form">Novo contrato</h3>
+      <form id="form-contrato">
+        <input type="hidden" id="id-contrato">
+        <label>Pedido <select id="pedido"></select></label>
+        <label>Valor financiado (R$) <input type="number" step="0.01" min="0" id="valorFinanciado" required></label>
+        <label>Prazo (meses) <input type="number" min="1" id="prazoMeses" required></label>
+        <label>Situação
+          <select id="situacao">
+            <option value="ATIVO">Ativo</option>
+            <option value="QUITADO">Quitado</option>
+            <option value="INADIMPLENTE">Inadimplente</option>
+            <option value="CANCELADO">Cancelado</option>
+          </select>
+        </label>
+        <button type="submit">Salvar</button>
+        <button type="button" id="cancelar-edicao" class="escondido">Cancelar edição</button>
+      </form>
+    </div>
+
+    <table>
+      <thead>
+        <tr><th>Cliente</th><th>Automóvel</th><th>Banco</th><th>Valor</th><th>Prazo</th><th>Situação</th><th>Ações</th></tr>
+      </thead>
+      <tbody id="tabela"></tbody>
+    </table>
+  </main>
+  <script src="js/comum.js"></script>
+  <script src="js/contratos.js"></script>
+</body>
+</html>

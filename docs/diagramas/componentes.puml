@@ -1,0 +1,27 @@
+@startuml componentes
+node "Navegador" {
+  [Páginas HTML + CSS] as Paginas
+  [Scripts JS (fetch)] as Scripts
+  Paginas --> Scripts
+}
+
+node "Servidor Node.js" {
+  [Express] as Express
+  [express.static] as Static
+  [Rotas /api] as Rotas
+  [Middleware auth (JWT)] as Auth
+  [Controllers] as Controllers
+  [Models Mongoose] as Models
+  Express --> Static
+  Express --> Rotas
+  Rotas --> Auth
+  Rotas --> Controllers
+  Controllers --> Models
+}
+
+database "MongoDB" as DB
+
+Static ..> Paginas : entrega arquivos
+Scripts ..> Rotas : HTTP/JSON + cookie
+Models --> DB
+@enduml

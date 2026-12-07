@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Automóveis</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <h1>Aluguel de Automóveis</h1>
+    <nav></nav>
+  </header>
+  <main>
+    <h2>Automóveis</h2>
+    <p id="mensagem"></p>
+    <h3 id="titulo-form">Novo automóvel</h3>
+    <form id="form-automovel">
+      <input type="hidden" id="id-automovel">
+      <label>Marca <input id="marca" required></label>
+      <label>Modelo <input id="modelo" required></label>
+      <label>Ano <input type="number" id="ano" required></label>
+      <label>Placa <input id="placa" required></label>
+      <label>Matrícula <input id="matricula" required></label>
+      <label>Tipo de proprietário
+        <select id="proprietarioTipo">
+          <option value="CLIENTE">Cliente</option>
+          <option value="EMPRESA">Empresa</option>
+          <option value="BANCO">Banco</option>
+        </select>
+      </label>
+      <label>Proprietário <select id="proprietarioId" required></select></label>
+      <button type="submit">Salvar</button>
+      <button type="button" id="cancelar-edicao" class="escondido">Cancelar edição</button>
+    </form>
+
+    <table>
+      <thead>
+        <tr><th>Marca</th><th>Modelo</th><th>Ano</th><th>Placa</th><th>Matrícula</th><th>Proprietário</th><th>Ações</th></tr>
+      </thead>
+      <tbody id="tabela"></tbody>
+    </table>
+  </main>
+  <script src="js/comum.js"></script>
+  <script src="js/automoveis.js"></script>
+</body>
+</html>

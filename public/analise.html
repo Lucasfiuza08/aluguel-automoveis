@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Análise de pedidos</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <h1>Aluguel de Automóveis</h1>
+    <nav></nav>
+  </header>
+  <main>
+    <h2>Análise de pedidos</h2>
+    <p id="mensagem"></p>
+    <label>Filtrar por status
+      <select id="filtro">
+        <option value="EM_ANALISE">Em análise (pendentes)</option>
+        <option value="APROVADO">Aprovado</option>
+        <option value="REPROVADO">Reprovado</option>
+        <option value="CANCELADO">Cancelado</option>
+        <option value="CONTRATO_EM_EXECUCAO">Contrato em execução</option>
+        <option value="">Todos</option>
+      </select>
+    </label>
+
+    <table>
+      <thead>
+        <tr><th>Cliente</th><th>Renda total</th><th>Automóvel</th><th>Período</th><th>Status</th><th>Avaliação</th><th>Ações</th></tr>
+      </thead>
+      <tbody id="tabela"></tbody>
+    </table>
+
+    <div id="area-avaliacao" class="escondido">
+      <h3>Avaliação financeira</h3>
+      <p id="info-pedido"></p>
+      <form id="form-avaliacao">
+        <input type="hidden" id="id-pedido">
+        <label>Parecer
+          <select id="parecer">
+            <option value="APROVADO">Aprovado</option>
+            <option value="REPROVADO">Reprovado</option>
+          </select>
+        </label>
+        <label>Observação / justificativa <textarea id="observacao" rows="3" required></textarea></label>
+        <button type="submit">Registrar avaliação</button>
+        <button type="button" id="fechar">Fechar</button>
+      </form>
+    </div>
+  </main>
+  <script src="js/comum.js"></script>
+  <script src="js/analise.js"></script>
+</body>
+</html>
